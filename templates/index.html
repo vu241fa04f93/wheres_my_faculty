@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Where’s My Faculty?</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card animate">
+    <h1>Where’s My Faculty?</h1>
+    <p class="subtitle">Search faculty location by Name or Faculty ID</p>
+
+    <form action="/search" method="post">
+        <div class="input-box">
+            <input type="text" name="search" placeholder="Enter Faculty Name or ID" required>
+        </div>
+
+        <button type="submit">Find Faculty</button>
+    </form>
+
+    <p class="footer-text">VFSTR Smart Campus Locator</p>
+</div>
+
+</body>
+</html>
+
+<!-- To open:
+s1- Go to wheres_my_faculity folder and in terminal cmd 
+s2- python app.py
+s3- http://127.0.0.1:5000
+
+-->

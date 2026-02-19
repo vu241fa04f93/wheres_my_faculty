@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Location</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card">
+    <h1>Faculty Location</h1>
+
+    {% if faculties %}
+        {% for f in faculties %}
+        <div class="result-box">
+            <p><b>Name:</b> {{ f.faculty_name }}</p>
+            <p><b>Department:</b> {{ f.department }}</p>
+            <p><b>Block:</b> {{ f.block }}</p>
+            <p><b>Floor:</b> {{ f.floor }}</p>
+            <p><b>Cabin:</b> {{ f.cabin_no }}</p>
+        </div>
+        <hr>
+        {% endfor %}
+    {% else %}
+        <p>No faculty found.</p>
+    {% endif %}
+
+    <a class="back-link" href="/">← Search Again</a>
+</div>
+
+</body>
+</html>

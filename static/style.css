@@ -1,0 +1,163 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ---------- Background Slideshow ---------- */
+body {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    animation: slideshow 18s infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+}
+
+@keyframes slideshow {
+    0%   { background-image: url("vfstr1.webp"); }
+    33%  { background-image: url("vfstr2.jpg"); }
+    66%  { background-image: url("vfstr3.webp"); }
+    100% { background-image: url("vfstr1.webp"); }
+}
+
+/* ---------- MAIN CARD ---------- */
+.card {
+    width: 520px;                 /* BIGGER CARD */
+    padding: 45px 40px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+    text-align: center;
+    animation: fadeUp 0.9s ease;
+}
+
+/* Entry animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- TEXT ---------- */
+.card h1 {
+    font-size: 32px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #eeeeee;
+    font-size: 15px;
+    margin-bottom: 32px;
+}
+
+/* ---------- INPUT ---------- */
+input {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+input::placeholder {
+    color: #999;
+}
+
+input:focus {
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.45);
+    transform: scale(1.015);
+}
+
+/* ---------- BUTTON ---------- */
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2b2e83, #d4145a);
+    color: #ffffff;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(212, 20, 90, 0.55);
+}
+
+/* ---------- FOOTER TEXT ---------- */
+.footer-text {
+    margin-top: 22px;
+    font-size: 13px;
+    color: #f0f0f0;
+    opacity: 0.9;
+}
+
+/* ---------- RESULT PAGE ---------- */
+.result-box {
+    margin-top: 10px;
+    padding: 20px 18px;
+    border-radius: 14px;
+    background: rgba(0,0,0,0.25);
+    text-align: left;
+    color: #ffffff;
+}
+
+.result-box p {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.result-box p b {
+    color: #ffd6e8;
+}
+
+/* ---------- BACK LINK ---------- */
+.back-link {
+    display: inline-block;
+    margin-top: 22px;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 600px) {
+    .card {
+        width: 92%;
+        padding: 32px 24px;
+    }
+
+    .card h1 {
+        font-size: 26px;
+    }
+}
